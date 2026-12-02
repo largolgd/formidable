@@ -8,6 +8,7 @@
     </parent>
 
     <artifactId>formidable-test-module-samples-java</artifactId>
+    <version>0.6.0-SNAPSHOT</version>
     <packaging>bundle</packaging>
     <name>Formidable Test - Java Samples Module</name>
     <description>Jahia Java sample module providing external Formidable FormAction examples.</description>
@@ -39,7 +40,7 @@
         <dependency>
             <groupId>org.jahia.modules</groupId>
             <artifactId>formidable-engine</artifactId>
-            <version>${project.version}</version>
+            <version>0.6.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
