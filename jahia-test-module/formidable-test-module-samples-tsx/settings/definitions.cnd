@@ -25,3 +25,15 @@
  extends = fmdb:inputText, fmdb:inputEmail, fmdb:textarea, fmdb:inputNumber, fmdb:inputRange, fmdb:inputDate, fmdb:inputDatetimeLocal, fmdb:inputColor, fmdb:inputFile, fmdb:checkbox, fmdb:radio, fmdb:select
  itemtype = content
  - helpTextPosition (string, choicelist[resourceBundle]) = 'up' autocreated indexed=no < 'up', 'down', 'both'
+
+// A consent checkbox whose statement is rich text (bold, a link to the terms…), and whose submitted
+// value, once checked, is that statement as plain text rather than 'true': what the visitor agreed
+// to, in the language they read it, is what the submission keeps. A variant of fmdbext:consent
+// (formidable-extended-inputs, not a dependency of this module), with no fmdbmix:booleanField: that
+// mixin makes the engine accept only true/false/on. fmdbmix:textField says what it submits instead.
+// The value is sent by the browser: the engine does not check that it matches the statement.
+// The view is src/components/Input/ConsentRichText/default.server.tsx.
+[fmdbsampletsx:consentRichText] > jnt:content, fmdbmix:element, fmdbmix:submittableField, fmdbmix:profileMappableField, fmdbmix:textField, fmdbmix:validationMessages
+ - statement (string, richtext[ckeditor.toolbar='FormidableHelp',ckeditor.customConfig='$context/modules/formidable-engine/javascript/ckeditor/helpTextConfig.js']) i18n indexed=no mandatory
+ - helpText (string, richtext[ckeditor.toolbar='FormidableHelp',ckeditor.customConfig='$context/modules/formidable-engine/javascript/ckeditor/helpTextConfig.js']) i18n indexed=no
+ - required (boolean) = true autocreated

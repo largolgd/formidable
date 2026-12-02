@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bom xmlns="http://cyclonedx.org/schema/bom/1.4" version="1">
 	<metadata>
-		<timestamp>2026-10-26T14:38:26.892Z</timestamp>
+		<timestamp>2026-12-02T11:33:01.389Z</timestamp>
 		<tools>
 			<tool>
 				<name>rollup-plugin-sbom</name>

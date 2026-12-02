@@ -40,7 +40,7 @@ jahiaComponent(
 );
 const grid = "_grid_1usgs_1";
 const item = "_item_1usgs_15";
-const classes = {
+const classes$1 = {
   grid,
   item
 };
@@ -62,8 +62,8 @@ jahiaComponent(
             node: currentNode,
             view: "hidden.logic",
             parameters: {
-              className: classes.grid,
-              childClassName: classes.item
+              className: classes$1.grid,
+              childClassName: classes$1.item
             }
           }
         )
@@ -156,15 +156,15 @@ const useMask = ({ mask }) => {
   const inputRef = useRef(null);
   const handleInput = (e) => {
     if (!mask) return;
-    const input = e.currentTarget;
-    const cursorPos = input.selectionStart ?? input.value.length;
-    const caretAtEnd = cursorPos >= input.value.length;
-    const rawBeforeCursor = extractRawValue(input.value.slice(0, cursorPos)).length;
+    const input2 = e.currentTarget;
+    const cursorPos = input2.selectionStart ?? input2.value.length;
+    const caretAtEnd = cursorPos >= input2.value.length;
+    const rawBeforeCursor = extractRawValue(input2.value.slice(0, cursorPos)).length;
     const isDeletion = (e.nativeEvent.inputType ?? "").startsWith("delete");
-    const maskedValue = formatWithMask(input.value, mask, { fillTrailingLiterals: !isDeletion });
-    input.value = maskedValue;
+    const maskedValue = formatWithMask(input2.value, mask, { fillTrailingLiterals: !isDeletion });
+    input2.value = maskedValue;
     const newCursorPos = caretAtEnd ? maskedValue.length : Math.min(maskedCursorPosition(mask, rawBeforeCursor), maskedValue.length);
-    input.setSelectionRange(newCursorPos, newCursorPos);
+    input2.setSelectionRange(newCursorPos, newCursorPos);
   };
   return {
     inputRef,
@@ -173,6 +173,75 @@ const useMask = ({ mask }) => {
     formatValue: (value) => mask ? applyMask(value || "", mask) : value
   };
 };
+const group = "_group_27z1d_1";
+const input = "_input_27z1d_15";
+const statement = "_statement_27z1d_25";
+const classes = {
+  group,
+  input,
+  statement
+};
+const NAMED_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " "
+};
+const decodeEntity = (match, entity) => {
+  if (entity.startsWith("#")) {
+    const code = entity[1] === "x" || entity[1] === "X" ? Number.parseInt(entity.slice(2), 16) : Number.parseInt(entity.slice(1), 10);
+    return Number.isNaN(code) ? match : String.fromCodePoint(code);
+  }
+  return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
+};
+const statementText = (html) => (html ?? "").replace(/<br\s*\/?>|<\/(?:p|div|li|h[1-6])>/gi, " ").replace(/<[^>]*>/g, "").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, decodeEntity).replace(/\s+/g, " ").trim();
+jahiaComponent(
+  {
+    componentType: "view",
+    nodeType: "fmdbsampletsx:consentRichText",
+    name: "default"
+  },
+  ({ statement: statement2, helpText, required, ...validationMsgs }, { currentNode }) => {
+    const inputName = currentNode.getName();
+    const nodeId = currentNode.getIdentifier();
+    const inputId = `consent-${nodeId}`;
+    const statementId = `consent-statement-${nodeId}`;
+    const helpId = helpText ? helpTextId(nodeId) : void 0;
+    const value = statementText(statement2) || "true";
+    return /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx(AddResources, { type: "css", resources: buildModuleFileUrl("dist/assets/style.css") }),
+      /* @__PURE__ */ jsxs("div", { className: clsx("fmdb-form-group", "fmdbsampletsx-consent", classes.group), children: [
+        /* @__PURE__ */ jsx(
+          "input",
+          {
+            type: "checkbox",
+            id: inputId,
+            name: inputName,
+            className: clsx("fmdb-form-control", "fmdbsampletsx-consent-input", classes.input),
+            value,
+            required,
+            "aria-labelledby": statement2 ? statementId : void 0,
+            "aria-label": statement2 ? void 0 : inputName,
+            "aria-describedby": helpId,
+            ...validationDataAttributes(validationMsgs)
+          }
+        ),
+        statement2 && /* @__PURE__ */ jsx(
+          "div",
+          {
+            id: statementId,
+            className: clsx("fmdbsampletsx-consent-statement", classes.statement),
+            dangerouslySetInnerHTML: { __html: statement2 }
+          }
+        ),
+        required && /* @__PURE__ */ jsx("span", { className: "fmdb-required-indicator", "aria-hidden": "true", children: "*" }),
+        /* @__PURE__ */ jsx(HelpText, { id: helpId, text: helpText })
+      ] })
+    ] });
+  }
+);
 const MaskedTextInput = (function(v) {
   if (typeof v === "function" || typeof v === "object" && v)
     Object.defineProperty(v, "__filename", {
