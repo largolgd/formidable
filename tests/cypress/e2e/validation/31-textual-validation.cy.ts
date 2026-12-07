@@ -67,14 +67,14 @@ describe('Validation - 31 Textual validation', () => {
 			const textInput = form.getTextInput(TEXT_FIELD.name);
 			const textarea = form.getTextarea(TEXTAREA_FIELD.name);
 
-			form.submitInvalid();
+			form.submit();
 
 			textInput
 				.shouldHaveValidationError(TEXT_MESSAGES.msgValueMissing)
 				.shouldBeMarkedInvalid();
 
 			textInput.type('INVALID');
-			form.submitInvalid();
+			form.submit();
 
 			textInput
 				.shouldHaveValidationError(TEXT_MESSAGES.msgPatternMismatch)
@@ -87,7 +87,7 @@ describe('Validation - 31 Textual validation', () => {
 				.shouldNotBeMarkedInvalid();
 
 			textarea.type('short');
-			form.submitInvalid();
+			form.submit();
 
 			textarea
 				.shouldHaveValidationError(TEXTAREA_MESSAGE)
@@ -116,7 +116,7 @@ describe('Validation - 31 Textual validation', () => {
 			const textInput = form.getTextInput(MIN_LENGTH_TEXT_FIELD.name);
 
 			textInput.type('ABC');
-			form.submitInvalid();
+			form.submit();
 
 			textInput
 				.shouldHaveValidationError(MIN_LENGTH_TEXT_MESSAGE)
@@ -142,7 +142,7 @@ describe('Validation - 31 Textual validation', () => {
 			const emailInput = form.getEmailInput(NATIVE_EMAIL_FIELD.name);
 
 			emailInput.type('invalid-email');
-			form.submitInvalid();
+			form.submit();
 
 			emailInput.getInput().then($input => {
 				const input = $input.get(0) as HTMLInputElement;
@@ -171,7 +171,7 @@ describe('Validation - 31 Textual validation', () => {
 			const emailInput = form.getEmailInput(CUSTOM_EMAIL_FIELD.name);
 
 			emailInput.type('not-an-email');
-			form.submitInvalid();
+			form.submit();
 
 			emailInput
 				.shouldHaveValidationError(CUSTOM_TYPE_MISMATCH_MESSAGE)

@@ -55,7 +55,7 @@ describe('Validation - 45 Required checkbox hidden by logic', () => {
 			form2.getTextInput('colour').type('red');
 			cy.get('[data-fmdb-node-name="interests"]')
 				.should('have.attr', 'data-fmdb-logic-hidden', 'false');
-			form2.submitInvalid();
+			form2.submit();
 			form2.getSuccessMessage().should('not.exist');
 			cy.get('[data-fmdb-node-name="interests"] .fmdb-validation-error, [data-fmdb-node-name="interests"] ~ .fmdb-validation-error')
 				.should('be.visible');

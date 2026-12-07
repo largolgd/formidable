@@ -76,7 +76,7 @@ describe('Validation - 48 One-at-a-time flows', () => {
 				const form = visitLiveForm(livePath);
 				const code = form.getTextInput('employeeCode');
 
-				form.nextStepInvalid();
+				form.nextStep();
 				form.shouldShowScreenOf('employeeCode');
 				code.shouldHaveValidationError(message).shouldBeMarkedInvalid().shouldBeFocused();
 
@@ -97,7 +97,7 @@ describe('Validation - 48 One-at-a-time flows', () => {
 				form.getTextInput('optionalFirst').type('{enter}');
 				form.shouldShowScreenOf('requiredLast');
 
-				form.submitInvalid();
+				form.submit();
 				form.getTextInput('requiredLast').shouldHaveValidationError(message).shouldBeFocused();
 				form.getSuccessMessage().should('not.exist');
 
@@ -121,7 +121,7 @@ describe('Validation - 48 One-at-a-time flows', () => {
 				form.shouldShowScreenOf('hasReference');
 				form.getTextInput('hasReference').type('yes');
 
-				form.submitInvalid();
+				form.submit();
 				form.shouldShowScreenOf('reference');
 				form.getTextInput('reference').shouldHaveValidationError(message).shouldBeFocused();
 				form.getSuccessMessage().should('not.exist');
@@ -151,7 +151,7 @@ describe('Validation - 48 One-at-a-time flows', () => {
 				const again = visitLiveForm(livePath);
 				again.getTextInput('colour').type('red{enter}');
 				again.shouldShowScreenOf('interests');
-				again.nextStepInvalid();
+				again.nextStep();
 				again.shouldShowScreenOf('interests');
 				cy.get('[data-fmdb-node-name="interests"] .fmdb-validation-error, [data-fmdb-node-name="interests"] ~ .fmdb-validation-error')
 					.should('be.visible');

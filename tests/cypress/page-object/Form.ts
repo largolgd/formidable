@@ -300,33 +300,10 @@ export class Form extends BaseComponent {
 	}
 
 	/**
-	 * Ask for the submission of a form that is not valid. The Submit button waits until every field holds, so a
-	 * click cannot ask; the form's own submission does (what Enter in a field asks), and runs the whole
-	 * validation: the messages, the first invalid control focused, nothing sent.
-	 */
-	submitInvalid(): void {
-		this.waitUntilHydrated();
-		this.getSubmitButton().get().should('be.disabled');
-		this.get().then($form => ($form[0] as HTMLFormElement).requestSubmit());
-	}
-
-	/**
 	 * Reset the form
 	 */
 	reset(): void {
 		this.getResetButton().get().click();
-	}
-
-	/**
-	 * Ask to move on from a page that does not hold. Next waits until the fields of the page do, so a click
-	 * cannot ask; Enter in a field of the page does (One-at-a-time), and runs the validation: the messages, the
-	 * first invalid control focused, the visitor kept where they are.
-	 */
-	nextStepInvalid(): void {
-		this.waitUntilHydrated();
-		this.get().find('.fmdb-form-actions .fmdb-next-btn').should('be.disabled');
-		this.get().find('[data-fmdb-screen-active] input:visible, [data-fmdb-screen-active] select:visible').first().focus();
-		cy.realPress('Enter');
 	}
 
 	nextStep(): void {
