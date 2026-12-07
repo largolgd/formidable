@@ -51,19 +51,19 @@ describe('Validation - 32 Range validation', () => {
 			const form = visitLiveForm(livePath);
 			const dateInput = form.getDateInput(DATE_FIELD.name);
 
-			form.submit();
+			form.submitInvalid();
 			dateInput.shouldHaveValidationError(DATE_MESSAGES.msgValueMissing);
 
 			dateInput.setDate('2026-05-31');
-			form.submit();
+			form.submitInvalid();
 			dateInput.shouldHaveValidationError(DATE_MESSAGES.msgRangeUnderflow);
 
 			dateInput.setDate('2026-06-12');
-			form.submit();
+			form.submitInvalid();
 			dateInput.shouldHaveValidationError(DATE_MESSAGES.msgRangeOverflow);
 
 			dateInput.setDate('2026-06-02');
-			form.submit();
+			form.submitInvalid();
 			dateInput.shouldHaveValidationError(DATE_MESSAGES.msgStepMismatch);
 
 			dateInput
@@ -85,15 +85,15 @@ describe('Validation - 32 Range validation', () => {
 			const form = visitLiveForm(livePath);
 			const datetimeInput = form.getDateTimeLocalInput(DATETIME_FIELD.name);
 
-			form.submit();
+			form.submitInvalid();
 			datetimeInput.shouldHaveValidationError(DATETIME_MESSAGES.msgValueMissing);
 
 			datetimeInput.setDateTime('2026-05-31T07:00');
-			form.submit();
+			form.submitInvalid();
 			datetimeInput.shouldHaveValidationError(DATETIME_MESSAGES.msgRangeUnderflow);
 
 			datetimeInput.setDateTime('2026-06-11T19:00');
-			form.submit();
+			form.submitInvalid();
 			datetimeInput.shouldHaveValidationError(DATETIME_MESSAGES.msgRangeOverflow);
 
 			datetimeInput

@@ -17,6 +17,7 @@ import {useMultiStep} from '~/hooks/useMultiStep';
 import {useScreens} from '~/hooks/useScreens';
 import {reportInvalidInputs, useCustomFormValidation, validateInputs} from '~/hooks/useCustomFormValidation';
 import {useFieldActions} from '~/hooks/useFieldActions';
+import {useFormValidity} from '~/hooks/useFormValidity';
 import {useFormSubmission} from '~/hooks/useFormSubmission';
 
 /**
@@ -244,9 +245,19 @@ export default function Form({
 	const hasBlockingRefusal = refusedControls.length > 0;
 	// Where the form is sent from: its last page, or the form itself.
 	const isOnLastScreen = !isPaged || pages.isLast;
+	// Submit waits until every control holds its constraints, Next until those of the page on screen do.
+	const {isFormValid, isPageValid} = useFormValidity({
+		formRef,
+		enabled: !isEditMode,
+		currentStep,
+		isMultiStep,
+		isOneAtATime,
+		verdictKey: refusedControls,
+	});
 	const isSubmitBlocked = isLoading || isSubmitDisabled || hasBlockingSourceError || hasBlockingRefusal
+		|| !isFormValid
 		|| (!!captcha && isOnLastScreen && !isCaptchaValid);
-	const isNextBlocked = isLoading
+	const isNextBlocked = isLoading || !isPageValid
 		|| (!isOneAtATime && refusedControls.some(control => stepIndexOf(control) === currentStep));
 	const submitBlockedTitle = isSubmitDisabled ? t('editModeSubmitDisabled') : undefined;
 	const showCaptcha = !!captcha && isOnLastScreen;

@@ -54,7 +54,7 @@ describe('Validation - 33 Validation flow', () => {
 			const form = visitLiveForm(livePath);
 			const textarea = form.getTextarea(RESET_TEXTAREA.name);
 
-			form.submit();
+			form.submitInvalid();
 
 			textarea
 				.shouldHaveValidationError(RESET_MESSAGE)
@@ -87,7 +87,7 @@ describe('Validation - 33 Validation flow', () => {
 			const firstInput = form.getTextInput(FIRST_FIELD.name);
 			const secondInput = form.getEmailInput(SECOND_FIELD.name);
 
-			form.submit();
+			form.submitInvalid();
 
 			firstInput
 				.shouldHaveValidationError(FIRST_MESSAGE)
@@ -104,7 +104,7 @@ describe('Validation - 33 Validation flow', () => {
 				.shouldNotHaveValidationError()
 				.shouldNotBeMarkedInvalid();
 
-			form.submit();
+			form.submitInvalid();
 
 			secondInput
 				.shouldHaveValidationError(SECOND_MESSAGE)

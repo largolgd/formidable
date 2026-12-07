@@ -76,7 +76,7 @@ describe('Validation - 30 Required validation', () => {
 			const form = visitLiveForm(livePath);
 			const select = form.getSelectInput(REQUIRED_SELECT.name);
 
-			form.submit();
+			form.submitInvalid();
 
 			select
 				.shouldBeInvalid()
@@ -107,7 +107,7 @@ describe('Validation - 30 Required validation', () => {
 			const form = visitLiveForm(livePath);
 			const checkbox = form.getCheckbox(REQUIRED_CHECKBOX.name);
 
-			form.submit();
+			form.submitInvalid();
 
 			checkbox
 				.shouldHaveValidationError(CHECKBOX_MESSAGE)
@@ -136,7 +136,7 @@ describe('Validation - 30 Required validation', () => {
 			const checkbox = form.getCheckbox(REQUIRED_CHECKBOX_GROUP.name);
 			const checkboxGroup = form.getCheckboxGroup(REQUIRED_CHECKBOX_GROUP.name);
 
-			form.submit();
+			form.submitInvalid();
 
 			checkbox
 				.shouldHaveValidationError(CHECKBOX_GROUP_MESSAGE)
@@ -168,7 +168,7 @@ describe('Validation - 30 Required validation', () => {
 			const form = visitLiveForm(livePath);
 			const fileInput = form.getFileInput(REQUIRED_FILE.name);
 
-			form.submit();
+			form.submitInvalid();
 
 			fileInput
 				.shouldHaveValidationError(FILE_MESSAGE)
@@ -191,7 +191,7 @@ describe('Validation - 30 Required validation', () => {
 			const radio = form.getRadio(REQUIRED_RADIO.name);
 			const radioGroup = form.getRadioGroup(REQUIRED_RADIO.name);
 
-			form.submit();
+			form.submitInvalid();
 
 			radio
 				.shouldHaveValidationError(RADIO_MESSAGE)

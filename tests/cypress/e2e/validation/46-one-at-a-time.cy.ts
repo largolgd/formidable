@@ -62,7 +62,7 @@ describe('Validation - 46 One-at-a-time', () => {
 			form.get().find('.fmdb-form-actions button[type="submit"]').should('not.exist');
 
 			// Next checks the screen: a required field keeps the visitor on it
-			form.nextStep();
+			form.nextStepInvalid();
 			form.shouldShowScreenOf('fullName');
 			form.getTextInput('fullName').shouldBeFocused();
 

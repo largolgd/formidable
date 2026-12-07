@@ -26,7 +26,7 @@ const FINAL_STEP_MESSAGE = 'This field is required before submitting.';
 describe('Validation - 34 Multi-step validation', () => {
 	useFormidableSite();
 
-	it('blocks step navigation, focuses the first invalid field, and clears the error once valid', () => {
+	it('blocks step navigation, says why when the field is left, and clears the error once valid', () => {
 		createPublishedLiveFormPage(
 			'validation-step-form',
 			'Validation Step Form',
@@ -59,13 +59,14 @@ describe('Validation - 34 Multi-step validation', () => {
 			const firstStepInput = form.getTextInput(STEP_ONE_FIELD.name);
 
 			form.shouldHaveCurrentStep('Identity');
-			form.nextStep();
+			// Next waits for the step's fields, and the field says why once it is left.
+			form.get().find('.fmdb-next-btn').should('be.disabled');
+			firstStepInput.getInput().focus().blur();
 
 			form.shouldHaveCurrentStep('Identity');
 			firstStepInput
 				.shouldHaveValidationError(STEP_ONE_MESSAGE)
-				.shouldBeMarkedInvalid()
-				.shouldBeFocused();
+				.shouldBeMarkedInvalid();
 
 			firstStepInput
 				.type('AB-1234')
@@ -73,6 +74,7 @@ describe('Validation - 34 Multi-step validation', () => {
 				.shouldNotHaveValidationError()
 				.shouldNotBeMarkedInvalid();
 
+			form.get().find('.fmdb-next-btn').should('be.enabled');
 			form.nextStep();
 			form.shouldHaveCurrentStep('Details');
 		});
@@ -114,7 +116,7 @@ describe('Validation - 34 Multi-step validation', () => {
 			form.nextStep();
 			form.shouldHaveCurrentStep('Step Two');
 
-			form.submit();
+			form.submitInvalid();
 
 			lastStepInput
 				.shouldHaveValidationError(FINAL_STEP_MESSAGE)
