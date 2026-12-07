@@ -1,0 +1,5 @@
+/* A waiting button looks like a disabled one of Formidable's, with the same custom properties. */
+.gate :global(.fmdb-btn[aria-disabled="true"]) {
+  opacity: var(--fmdb-btn-disabled-opacity, 0.6);
+  cursor: not-allowed;
+}
