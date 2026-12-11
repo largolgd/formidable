@@ -6,6 +6,7 @@ import {
   validationDataAttributes,
 } from "@jahia/formidable-library";
 import CheckboxGroup from "./Checkbox.client";
+import OptionsError from "./OptionsError.server";
 import { resolveChoices } from "./choices.server";
 
 interface CheckboxProps extends BaseValidationMessageProps {
@@ -48,20 +49,7 @@ jahiaComponent(
     // The options source failed: show an error, and block the submission of a required field
     if (!choices) {
       return (
-        <div
-          className="fmdb-form-group fmdb-options-source-error"
-          data-fmdb-source-error={required ? "blocking" : "optional"}
-        >
-          {label && (
-            <span className="fmdb-form-label">
-              {label}
-              {requiredMark}
-            </span>
-          )}
-          <p className="fmdb-field-error" role="alert">
-            {currentNode.getLanguage() === "fr" ? "Options indisponibles" : "Options unavailable"}
-          </p>
-        </div>
+        <OptionsError label={label} required={required} language={currentNode.getLanguage()} />
       );
     }
 

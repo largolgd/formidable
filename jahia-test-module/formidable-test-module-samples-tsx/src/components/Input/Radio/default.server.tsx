@@ -9,8 +9,8 @@ import {
   helpTextId,
   validationDataAttributes,
 } from "@jahia/formidable-library";
-import OptionsError from "~/utils/OptionsError.server";
-import { resolveChoices } from "~/utils/choices.server";
+import OptionsError from "./OptionsError.server";
+import { resolveChoices } from "./choices.server";
 import classes from "./radio.module.css";
 
 interface RadioProps extends BaseValidationMessageProps {
